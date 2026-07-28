@@ -1,0 +1,51 @@
+{
+  "id": "lowercase-hyphenated-id",
+  "title": "Section title",
+  "nav_label": "Short navigation label",
+  "placement": "after:screens",
+  "blocks": [
+    {
+      "type": "prose",
+      "heading": "Optional heading",
+      "body": "Plain text content"
+    },
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "label": "Metric label",
+          "value": "Metric value",
+          "note": "Optional context"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "title": "Card title",
+          "body": "Card content",
+          "badge": "Optional badge"
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "items": ["Checklist item"]
+    },
+    {
+      "type": "table",
+      "columns": ["Column one", "Column two"],
+      "rows": [
+        ["Cell one", "Cell two"]
+      ]
+    },
+    {
+      "type": "ui",
+      "html": "<main>Custom UI fragment</main>",
+      "css": "main { padding: 24px; }",
+      "height": 480,
+      "interactive": false
+    }
+  ]
+}

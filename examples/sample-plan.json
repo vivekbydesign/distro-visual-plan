@@ -1,0 +1,458 @@
+{
+  "title": "Unified Support Triage",
+  "subtitle": "A fictional sample showing how a complex implementation plan becomes a visual review surface.",
+  "customer": "Fictional Sample Co.",
+  "status": "Draft",
+  "updated": "2026-07-27",
+  "objective": "Reduce the time support leads spend assembling context and deciding the next action for high-priority customer requests.",
+  "context": "Today, account history, request details, ownership, and response drafting live in separate tools. This sample proposes a human-reviewed workspace that brings those steps together without automatically sending consequential actions.",
+  "problem": {
+    "summary": "Support leads cannot see the full customer story when a high-priority request arrives.",
+    "affected_users": "Support leads handling escalations and account teams waiting for a coordinated response.",
+    "impact": "Leads reconstruct context across tickets, CRM records, documents, and chat before they can decide what to do.",
+    "why_now": "Request volume is increasing while response expectations are tightening, making manual coordination the primary bottleneck."
+  },
+  "problem_metrics": [
+    {
+      "label": "Tools opened per escalation",
+      "value": "5–7",
+      "context": "Ticketing, CRM, documents, chat, incident history, and response drafting.",
+      "trend": "Current-state sample"
+    },
+    {
+      "label": "Median context-gathering time",
+      "value": "18 min",
+      "context": "Time spent before a lead can choose a next action.",
+      "trend": "Current-state sample"
+    },
+    {
+      "label": "Requests needing rework",
+      "value": "1 in 4",
+      "context": "Missing context causes reassignment or a revised response.",
+      "trend": "Current-state sample"
+    }
+  ],
+  "success": [
+    {
+      "metric": "Time to understand a request",
+      "target": "< 2 minutes",
+      "note": "From opening the request to selecting a next action."
+    },
+    {
+      "metric": "Requests handled in one workspace",
+      "target": "80%",
+      "note": "Pilot requests completed without switching tools."
+    },
+    {
+      "metric": "Pilot satisfaction",
+      "target": "≥ 4/5",
+      "note": "Weekly survey of support leads."
+    }
+  ],
+  "scope": [
+    "Priority inbox for incoming requests",
+    "Consolidated customer and request context",
+    "Editable suggested response",
+    "Explicit review before external actions"
+  ],
+  "non_goals": [
+    "Fully autonomous customer replies",
+    "Replacing the source ticketing system",
+    "Historical analytics beyond the pilot"
+  ],
+  "links": [
+    {
+      "label": "Fictional discovery notes",
+      "url": "https://example.com/discovery",
+      "type": "doc"
+    },
+    {
+      "label": "Fictional pilot ticket",
+      "url": "https://example.com/tickets/123",
+      "type": "ticket"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Use existing systems as the source of truth",
+      "choice": "Connect through adapters; do not copy support records.",
+      "rationale": "Avoid a data migration during the pilot.",
+      "alternatives": []
+    },
+    {
+      "title": "Require review before action",
+      "choice": "Keep replies and system updates editable until confirmed.",
+      "rationale": "Prevent unreviewed customer-facing changes.",
+      "alternatives": []
+    }
+  ],
+  "solution": {
+    "summary": "Create a unified triage workspace that assembles trusted context, proposes a next action, and keeps a support lead in control of every customer-facing update.",
+    "principles": [
+      "Source systems remain authoritative",
+      "Recommendations always show their evidence",
+      "Consequential actions require explicit confirmation",
+      "Partial failures are visible and recoverable"
+    ],
+    "experience": "A lead starts in a priority inbox, opens one request workspace to understand the customer story and edit the proposed response, then reviews the exact outbound actions before confirming.",
+    "rationale": "The bottleneck is fragmented context. A coordination layer fixes the workflow without replacing the ticketing system."
+  },
+  "architecture": [
+    {
+      "from": "Ticket adapter",
+      "to": "Context service",
+      "label": "Normalize request and ownership data"
+    },
+    {
+      "from": "Context service",
+      "to": "Triage workspace",
+      "label": "Assemble account history and recommendations"
+    },
+    {
+      "from": "Triage workspace",
+      "to": "Action adapter",
+      "label": "Submit only after human confirmation"
+    }
+  ],
+  "sample_data": {
+    "source": "Synthetic",
+    "summary": "Representative escalation inputs used by the screens and evaluation scenarios.",
+    "records": [
+      {
+        "name": "Priority escalation",
+        "used_in": "Priority Inbox and Request Workspace",
+        "fields": [
+          {
+            "label": "Customer",
+            "value": "Northstar Foods"
+          },
+          {
+            "label": "Priority",
+            "value": "P1"
+          },
+          {
+            "label": "Issue",
+            "value": "Checkout failures after regional rollout"
+          },
+          {
+            "label": "Owner",
+            "value": "Maya Chen"
+          }
+        ]
+      },
+      {
+        "name": "Proposed resolution",
+        "used_in": "Request Workspace and Resolution Review",
+        "fields": [
+          {
+            "label": "Recommended action",
+            "value": "Roll back the affected configuration"
+          },
+          {
+            "label": "Response state",
+            "value": "Editable draft"
+          },
+          {
+            "label": "Systems updated",
+            "value": "Ticket and CRM timeline"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "All names and values are fictional.",
+      "The same records drive UI states and end-to-end eval fixtures."
+    ]
+  },
+  "screens": [
+    {
+      "name": "Priority Inbox",
+      "surface": "desktop",
+      "description": "A focused queue ordered by urgency and customer impact.",
+      "elements": [
+        "Priority and ownership filters",
+        "Request cards",
+        "Account health summary",
+        "Quick preview"
+      ],
+      "states": [
+        "Default",
+        "Filtered",
+        "Loading",
+        "No results"
+      ],
+      "rationale": "The first screen helps a lead choose the right work before spending time on detailed context.",
+      "transition": {
+        "from": "Entry",
+        "trigger": "Open triage workspace",
+        "result_state": "Priority queue ready",
+        "changed_elements": [
+          "Requests are ordered by urgency and customer impact",
+          "Priority filters and account previews are visible"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "Priority signal",
+          "note": "Combines source priority with customer impact and clearly marks lead overrides.",
+          "x": 76,
+          "y": 28
+        },
+        {
+          "label": "Context preview",
+          "note": "Shows enough account health and request history to select work without opening every item.",
+          "x": 58,
+          "y": 62
+        }
+      ]
+    },
+    {
+      "name": "Request Workspace",
+      "surface": "mobile",
+      "description": "The request, account history, evidence, and response draft in one view.",
+      "elements": [
+        "Customer summary",
+        "Conversation timeline",
+        "Related tickets and documents",
+        "Suggested actions",
+        "Editable response"
+      ],
+      "states": [
+        "Ready",
+        "Missing context",
+        "Draft edited"
+      ],
+      "rationale": "Combining evidence and action directly addresses tool switching while keeping the recommendation inspectable.",
+      "transition": {
+        "from": "Priority Inbox",
+        "trigger": "Open request",
+        "result_state": "Request selected",
+        "changed_elements": [
+          "Selected request details replace the queue focus",
+          "Customer history, evidence, and response draft become visible"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "Evidence trail",
+          "note": "Every recommendation links back to its source and freshness timestamp.",
+          "x": 34,
+          "y": 44
+        },
+        {
+          "label": "Editable draft",
+          "note": "The lead can change the response while preserving the proposed rationale.",
+          "x": 62,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "name": "Resolution Review",
+      "surface": "mobile",
+      "description": "A final checkpoint showing exactly what will be sent and updated.",
+      "elements": [
+        "Response preview",
+        "Systems to update",
+        "Audit note",
+        "Confirm",
+        "Return to edit"
+      ],
+      "states": [
+        "Ready to confirm",
+        "Submitting",
+        "Success",
+        "Partial failure"
+      ],
+      "rationale": "A separate checkpoint makes consequential actions explicit and supports safe recovery from partial failures.",
+      "transition": {
+        "from": "Request Workspace",
+        "trigger": "Review actions",
+        "result_state": "Confirmation checkpoint",
+        "changed_elements": [
+          "The response becomes a read-only preview",
+          "Each downstream update and its target system are listed"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "Action manifest",
+          "note": "Lists each system update so the lead knows exactly what confirmation will do.",
+          "x": 45,
+          "y": 46
+        },
+        {
+          "label": "Safe recovery",
+          "note": "Per-system results prevent a partial failure from looking like complete success.",
+          "x": 64,
+          "y": 78
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "src/adapters/tickets.ts",
+      "action": "create",
+      "purpose": "Normalize ticket records behind a stable interface."
+    },
+    {
+      "path": "src/services/context.ts",
+      "action": "create",
+      "purpose": "Assemble customer context and recommendation inputs."
+    },
+    {
+      "path": "src/routes/triage.ts",
+      "action": "modify",
+      "purpose": "Expose the triage workspace and confirmation action."
+    },
+    {
+      "path": "src/components/RequestWorkspace.tsx",
+      "action": "create",
+      "purpose": "Render the primary review and editing flow."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Define stable adapter contracts",
+      "description": "Create typed boundaries for reading requests and committing confirmed actions.",
+      "reuse": [
+        "Existing authentication and API client",
+        "Current request identifier format"
+      ],
+      "changes": [
+        "Add normalized request, customer context, and action result types",
+        "Represent partial failures explicitly"
+      ],
+      "verify": "Contract tests cover success, missing data, authorization failure, and partial write failure."
+    },
+    {
+      "title": "Build the context assembly service",
+      "description": "Load data concurrently, preserve source attribution, and return an explicit completeness state.",
+      "reuse": [
+        "Existing customer lookup helpers",
+        "Current observability conventions"
+      ],
+      "changes": [
+        "Add bounded parallel loading",
+        "Attach source and freshness metadata",
+        "Return actionable errors rather than empty success-shaped defaults"
+      ],
+      "verify": "A fixture request produces deterministic context and clearly reports unavailable sources."
+    },
+    {
+      "title": "Implement the review workflow",
+      "description": "Connect the inbox, request workspace, editable draft, and final confirmation state.",
+      "reuse": [
+        "Existing application shell and design tokens",
+        "Current form and notification components"
+      ],
+      "changes": [
+        "Add loading, empty, error, edited, submitting, and partial-failure states",
+        "Prevent duplicate submissions",
+        "Keep the final payload visible before confirmation"
+      ],
+      "verify": "A browser smoke test opens a fixture request, edits the draft, confirms it, and observes the resulting source-system update."
+    }
+  ],
+  "evals": [
+    {
+      "name": "Context completeness",
+      "scenario": "A support lead opens a high-priority request with ticket, CRM, document, and incident-history records.",
+      "criteria": [
+        "All available sources are represented with attribution",
+        "Missing sources are explicitly identified",
+        "Freshness timestamps are visible"
+      ],
+      "threshold": "At least 95% of available fixture facts appear correctly, with zero fabricated facts.",
+      "evidence": "Saved evaluation fixture, rendered context snapshot, and source-by-source comparison."
+    },
+    {
+      "name": "Decision-time improvement",
+      "scenario": "A pilot user reviews a representative escalation and selects the next action.",
+      "criteria": [
+        "The user stays within the triage workspace",
+        "The recommendation can be traced to evidence",
+        "The user can edit before confirmation"
+      ],
+      "threshold": "Median time to a confident next action is under 2 minutes across the pilot set.",
+      "evidence": "Task timing, interaction log, and a short confidence rating from each participant."
+    },
+    {
+      "name": "Safe action recovery",
+      "scenario": "One downstream update succeeds while another system returns a retriable failure.",
+      "criteria": [
+        "The UI never reports full success",
+        "Completed and failed actions are distinguishable",
+        "Retry does not duplicate the successful write"
+      ],
+      "threshold": "100% of partial-failure fixtures produce an accurate status and idempotent retry.",
+      "evidence": "Action result payload, audit log, and browser recording of the recovery path."
+    }
+  ],
+  "ux_evaluation": {
+    "summary": "The flow was revised to keep one primary decision per screen and make each transition show the result of the prior action.",
+    "checks": [
+      {
+        "area": "IA",
+        "status": "Revised",
+        "finding": "Context and actions competed for attention in the request view.",
+        "change": "Grouped evidence into a source panel and kept the editable response as the primary work area."
+      },
+      {
+        "area": "hierarchy",
+        "status": "Pass",
+        "finding": "Each screen has one clear primary action.",
+        "change": "No further change."
+      },
+      {
+        "area": "feedback",
+        "status": "Revised",
+        "finding": "The confirmation flow did not distinguish partial failure from full success.",
+        "change": "Added per-system results and a safe retry state."
+      },
+      {
+        "area": "accessibility",
+        "status": "Open",
+        "finding": "Keyboard order and live-region announcements require validation in the implementation.",
+        "change": "Added accessibility checks to the browser evaluation."
+      }
+    ]
+  },
+  "risks": [
+    {
+      "risk": "Stale context could produce an incorrect recommendation.",
+      "mitigation": "Show source timestamps, refresh before confirmation, and block actions when required data is unavailable."
+    },
+    {
+      "risk": "One downstream write could succeed while another fails.",
+      "mitigation": "Use idempotency keys and return a visible per-system result with a safe retry path."
+    }
+  ],
+  "verification": [
+    "Run adapter and context-service contract tests.",
+    "Run the existing type-check and targeted UI tests.",
+    "Complete the request journey against fixture integrations in a browser.",
+    "Confirm that comments added in this plan are persisted to comments.json."
+  ],
+  "open_questions": [
+    {
+      "question": "Which system should own priority during the pilot?",
+      "options": [
+        "Use the current ticket priority unchanged",
+        "Compute a workspace-only priority score",
+        "Allow support leads to override either value"
+      ],
+      "recommended": "Use current priority plus an explicit lead override."
+    },
+    {
+      "question": "How long may assembled context remain cached?",
+      "options": [
+        "No cache",
+        "Five minutes",
+        "Fifteen minutes"
+      ],
+      "recommended": "Five minutes, with a forced refresh before confirmation."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "title": "string",
+  "subtitle": "string",
+  "customer": "string",
+  "status": "Draft | In Review | Approved",
+  "updated": "YYYY-MM-DD",
+  "objective": "string",
+  "context": "string",
+  "problem": {
+    "summary": "string",
+    "affected_users": "string",
+    "impact": "string",
+    "why_now": "string"
+  },
+  "problem_metrics": [
+    {
+      "label": "string",
+      "value": "string",
+      "context": "string",
+      "trend": "string"
+    }
+  ],
+  "success": [
+    {
+      "metric": "string",
+      "target": "string",
+      "note": "string"
+    }
+  ],
+  "scope": ["string"],
+  "non_goals": ["string"],
+  "links": [
+    {
+      "label": "string",
+      "url": "string",
+      "type": "doc | meeting | ticket | repo | other"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "string",
+      "choice": "string",
+      "rationale": "string",
+      "alternatives": ["string"]
+    }
+  ],
+  "solution": {
+    "summary": "string",
+    "principles": ["string"],
+    "experience": "string",
+    "rationale": "string"
+  },
+  "architecture": [
+    {
+      "from": "string",
+      "to": "string",
+      "label": "string"
+    }
+  ],
+  "sample_data": {
+    "source": "Synthetic | Anonymized | User-provided",
+    "summary": "string",
+    "records": [
+      {
+        "name": "string",
+        "used_in": "string",
+        "fields": [
+          {
+            "label": "string",
+            "value": "string"
+          }
+        ]
+      }
+    ],
+    "notes": ["string"]
+  },
+  "screens": [
+    {
+      "name": "string",
+      "surface": "desktop | mobile | tablet",
+      "description": "string",
+      "elements": ["string"],
+      "states": ["string"],
+      "rationale": "string",
+      "transition": {
+        "from": "previous screen name",
+        "trigger": "user action that moves to this screen",
+        "result_state": "state visible after the action",
+        "changed_elements": ["specific UI changes from the previous state"]
+      },
+      "callouts": [
+        {
+          "label": "string",
+          "note": "string",
+          "x": "number from 0 to 100",
+          "y": "number from 0 to 100"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "string",
+      "action": "create | modify | reuse | delete",
+      "purpose": "string"
+    }
+  ],
+  "steps": [
+    {
+      "title": "string",
+      "description": "string",
+      "reuse": ["string"],
+      "changes": ["string"],
+      "verify": "string"
+    }
+  ],
+  "evals": [
+    {
+      "name": "string",
+      "scenario": "string",
+      "criteria": ["string"],
+      "threshold": "string",
+      "evidence": "string"
+    }
+  ],
+  "ux_evaluation": {
+    "summary": "string",
+    "checks": [
+      {
+        "area": "IA | hierarchy | navigation | feedback | accessibility | consistency | responsive | recovery",
+        "status": "Pass | Revised | Open",
+        "finding": "string",
+        "change": "string"
+      }
+    ]
+  },
+  "risks": [
+    {
+      "risk": "string",
+      "mitigation": "string"
+    }
+  ],
+  "verification": ["string"],
+  "open_questions": [
+    {
+      "question": "string",
+      "options": ["string"],
+      "recommended": "string"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "string",
+      "title": "string",
+      "nav_label": "string",
+      "placement": "after:problem | after:evidence | after:success | after:solution | after:screens | after:architecture | after:steps | after:evals | before:questions | end",
+      "blocks": ["see extension.schema.json"]
+    }
+  ]
+}
